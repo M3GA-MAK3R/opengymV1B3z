@@ -15,6 +15,8 @@ import { Button, Slider, Switch, Segmented, SelectRow, TextArea } from './compon
 import { glyphOf, GLYPH_GROUPS, DEFAULT_GLYPH } from './lib/glyphs.js'
 import BodyMap from './components/BodyMap.jsx'
 import { loadOfWorkouts } from './lib/muscles.js'
+import { scannedToday } from './lib/soreness.js'
+import { sorenessSheet } from './components/SystemScan.jsx'
 import { parseImport, mergeImport } from './lib/import-csv.js'
 import { buildPlanBundle, parsePlan, mergePlan, printPlan } from './lib/plan-share.js'
 import { estimate1RM, best1RM, is1RMRecord, REP_CAP } from './lib/onerm.js'
@@ -769,7 +771,18 @@ export function WorkoutRow({ w, onClick }) {
 
 /* ============================ workout lifecycle ============================ */
 export function startFlow(routineId) {
-  bwSheet({ required: true, onDone: bw => beginWorkout(routineId, bw) })
+  bwSheet({ required: true, onDone: bw => {
+    // Pre-workout body scan. Skipped entirely on a day that has already been scanned, so
+    // the extra step only appears when it has something to ask.
+    //
+    // `required` locks the sheet exactly as bwSheet does — the login-freeze problem this
+    // app already accepts for bodyweight — and `go` is idempotent, so no path (double tap,
+    // a callback firing twice) can start the workout twice or leave it unstarted.
+    if (scannedToday(S())) { beginWorkout(routineId, bw); return }
+    let started = false
+    const go = () => { if (started) return; started = true; beginWorkout(routineId, bw) }
+    sorenessSheet({ required: true, onDone: go, onSkip: go })
+  } })
 }
 export function beginWorkout(routineId, bw) {
   const st = S()

@@ -1,0 +1,147 @@
+/* ============================================================================
+   openGym — "System" theme  (Solo Leveling)
+   ----------------------------------------------------------------------------
+   DROP-IN skin. Never edit index.css. Imported after it, from main.jsx.
+
+   openGym's index.css routes every colour, radius and motion value through custom
+   properties on :root, and already ships a theme switch (:root[data-theme="light"])
+   plus an accent switch (:root[data-accent="lime|sky|orange|violet|teal|gold|red|pink"]).
+
+   So this file does only three things:
+     1. registers one more theme   -> data-theme="system"
+     2. registers two more accents -> system | monarch
+     3. adds additive component rules, all scoped to [data-theme="system"]
+
+   The system-window framing lives here; the System's controls (level, XP, quests,
+   body scan) are styled in system.css, which is theme-independent.
+   ========================================================================== */
+
+/* ============================================================== 1. tokens == */
+:root[data-theme="system"] {
+  /* surfaces — near-black with a cold cast, so blue reads as emitted light */
+  --bg:        #05070d;
+  --bg-el:     #0a0f18;
+  --surface:   #0d1420;
+  --surface-2: #131c2b;
+  --surface-3: #1b2740;
+
+  /* text */
+  --label:     #eaf3ff;
+  --label-2:   rgba(200, 224, 255, .62);
+  --label-3:   rgba(160, 196, 240, .34);
+  --label-4:   rgba(140, 180, 230, .18);
+
+  /* lines — cyan hairlines are the System's tell */
+  --sep:       rgba(79, 168, 255, .28);
+  --sep-op:    rgba(79, 168, 255, .16);
+  --hair:      .5px;
+
+  /* system palette — remapped, so status colours keep their meaning */
+  --blue:   #4fa8ff;  --green:  #3ee08f;  --red:    #ff5a6e;
+  --orange: #ffab3d;  --yellow: #ffd60a;  --teal:   #45e0e0;
+  --indigo: #6b7bff;  --pink:   #ff6bb5;  --purple: #a97bff;
+  --mint:   #63e6e2;  --brown:  #b09468;  --grey:   #6b7a90;
+
+  /* geometry — tighter radii; the System does not round off */
+  --r-sm: 6px; --r: 10px; --r-lg: 14px; --r-xl: 18px; --r-card: 12px;
+
+  /* motion — slightly slower, mechanical rather than springy */
+  --ease: cubic-bezier(.22, .61, .36, 1);
+  --fast: 120ms; --med: 200ms;
+}
+
+/* ============================================================ 2. accents == */
+:root[data-accent="system"] {          /* the blue System window */
+  --acc:      #4fa8ff;
+  --acc-2:    #2b7fd4;
+  --on-acc:   #000814;
+  --acc-soft: color-mix(in srgb, var(--acc) 14%, transparent);
+  --acc-line: color-mix(in srgb, var(--acc) 45%, transparent);
+}
+:root[data-accent="monarch"] {          /* shadow-monarch violet */
+  --acc:      #a97bff;
+  --acc-2:    #7c4ddb;
+  --on-acc:   #0a0414;
+  --acc-soft: color-mix(in srgb, var(--acc) 16%, transparent);
+  --acc-line: color-mix(in srgb, var(--acc) 48%, transparent);
+}
+
+/* ================================================= 3. system-window frame == */
+/* Additive only. Every selector is scoped, so the default theme is untouched. */
+
+[data-theme="system"] .card {
+  position: relative;
+  border: 1px solid var(--sep);
+  box-shadow:
+    0 0 0 1px rgba(79, 168, 255, .06) inset,
+    0 0 24px -14px rgba(79, 168, 255, .60);
+}
+
+/* corner brackets — signatures of a System panel */
+[data-theme="system"] .card::before,
+[data-theme="system"] .card::after {
+  content: "";
+  position: absolute;
+  width: 10px; height: 10px;
+  border: 1.5px solid var(--acc);
+  opacity: .85;
+  pointer-events: none;
+}
+[data-theme="system"] .card::before { top: -1px;    left: -1px;  border-right: 0; border-bottom: 0; }
+[data-theme="system"] .card::after  { bottom: -1px; right: -1px; border-left: 0;  border-top: 0; }
+
+/* numeric readouts — tabular figures so columns never jitter */
+[data-theme="system"] .stat-v,
+[data-theme="system"] .card .big {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .01em;
+  text-shadow: 0 0 16px color-mix(in srgb, var(--acc) 42%, transparent);
+}
+
+/* section labels read as quest headers (kept off .t-title: no reflow risk) */
+[data-theme="system"] .sect-t {
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  font-weight: 600;
+  color: var(--acc);
+}
+
+/* progress bars glow at the filled edge */
+[data-theme="system"] .sld-fill,
+[data-theme="system"] .progline i,
+[data-theme="system"] .wprog i {
+  box-shadow: 0 0 12px color-mix(in srgb, var(--acc) 60%, transparent);
+}
+
+/* primary action emits */
+[data-theme="system"] .btn.primary {
+  box-shadow: 0 0 18px -6px color-mix(in srgb, var(--acc) 70%, transparent);
+}
+
+/* optional scanline veneer — opt in with  <body class="sys-scan"> */
+[data-theme="system"] .sys-scan::after {
+  content: "";
+  position: fixed; inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(79, 168, 255, .045) 0px,
+    rgba(79, 168, 255, .045) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  mix-blend-mode: screen;
+}
+
+/* ======================================================== 4. accessibility == */
+@media (prefers-reduced-motion: reduce) {
+  [data-theme="system"] * { transition-duration: 1ms !important; }
+}
+@media (prefers-contrast: more) {
+  :root[data-theme="system"] {
+    --label-2: rgba(220, 236, 255, .82);
+    --label-3: rgba(200, 224, 255, .62);
+    --sep:     rgba(79, 168, 255, .55);
+  }
+}

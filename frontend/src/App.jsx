@@ -30,12 +30,19 @@ import CoachProposal from './views/CoachProposal.jsx'
 
 bindUI(useUI)   // lets the shared controls open sheets without importing the store at module scope
 
+// Every value the theme setting can hold, and the browser chrome colour that goes with it.
+// 'system' is the Solo Leveling skin (theme-solo-leveling.css). An unrecognised value —
+// a profile restored from a backup written by a build without that theme — falls back to
+// dark rather than leaving data-theme empty and the app unthemed.
+const THEMES = { dark: '#000000', light: '#f2f2f7', system: '#05070d' }
+
 function applyPrefs(theme, accent) {
   const de = document.documentElement
-  de.dataset.theme = theme === 'light' ? 'light' : 'dark'
+  const th = THEMES[theme] ? theme : 'dark'
+  de.dataset.theme = th
   de.dataset.accent = ACCENTS[accent] ? accent : 'lime'
   const meta = document.querySelector('meta[name="theme-color"]')
-  if (meta) meta.content = de.dataset.theme === 'light' ? '#f2f2f7' : '#000000'
+  if (meta) meta.content = THEMES[th]
 }
 
 function Shell() {

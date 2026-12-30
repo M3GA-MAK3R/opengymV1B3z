@@ -156,3 +156,13 @@ export function telekinesisOf(S) {
   const boost = levelOf(S).key === 'novice' ? 1 : 1 + 0.1 * understoodCount(S)
   return Math.round(best * boost * 10) / 10
 }
+
+/** The most recent lift worth picturing: a strength exercise that still exists, or null. */
+export function lastLiftOf(S) {
+  const ws = S.workouts || []
+  for (let i = ws.length - 1; i >= 0; i--) {
+    const e = entriesOf(ws[i]).find(x => EXIDX[x.id] && movementOf(x.id) !== 'cardio')
+    if (e) return e.id
+  }
+  return null
+}

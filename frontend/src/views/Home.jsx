@@ -7,12 +7,15 @@ import { t, dateLocale } from '../lib/i18n.js'
 import { bwSheet, goalSheet, dayOverrideSheet, calendarSheet, startFlow, loadStarterPlan, bwDeltaColor } from '../sheets.jsx'
 import LineChart from '../components/LineChart.jsx'
 import Icon from '../components/Icon.jsx'
-import { Button } from '../components/ui.jsx'
+import { Button, Row } from '../components/ui.jsx'
 import { glyphOf } from '../lib/glyphs.js'
 import { coachAvailable, hasConsent } from '../lib/coach.js'
 import { useCoachStatus } from '../lib/coach-api.js'
 import { DEMO } from '../lib/demo.js'
 import { MOBILE } from '../lib/mobile.js'
+import { magicOf, levelOf } from '../lib/magic.js'
+import { isRestDay, mindDone, suggestMind } from '../lib/mind.js'
+import { LEVEL_NAME, MIND_NAME } from '../lib/magic-names.js'
 
 // A job in flight or a proposal waiting is the only reason the Coach interrupts Home. When it
 // has nothing to say it renders nothing at all — and it only polls while Home is on screen.
@@ -37,6 +40,37 @@ function CoachCard({ nav }) {
       {ready ? <span className="tag acc">{t('Review')}</span> : <Icon name="chevronRight" className="chev" />}
     </div>
   </div>
+}
+
+// Off: one dismissible invitation. On: the way into the Grimoire, and on a rest day something
+// to do — which turns quiet once it is done rather than asking for more.
+function MagicCards({ nav }) {
+  const S = useStore(s => s.S)
+  const update = useStore(s => s.update)
+  const m = magicOf(S)
+  const patch = p => update(s => { s.magic = { ...magicOf(s), ...p } })
+  if (!m.on) {
+    if (m.dismissed || !(S.workouts.length || S.routines.length)) return null
+    return <div className="card">
+      <div className="row" style={{ gap: 10, marginBottom: 6 }}>
+        <span className="lrow-i" style={{ background: 'var(--indigo)' }}><Icon name="book" /></span>
+        <div className="ttl" style={{ fontWeight: 600 }}>{t('Turn training into magic?')}</div>
+      </div>
+      <div className="muted small" style={{ marginBottom: 12, lineHeight: 1.4 }}>{t('Every workout draws a seal and teaches one short lesson. Rest days get a mind training. Your training targets never change.')}</div>
+      <div className="grid2">
+        <Button onClick={() => patch({ dismissed: true })}>{t('Not now')}</Button>
+        <Button variant="primary" onClick={() => patch({ on: true })}>{t('Turn it on')}</Button>
+      </div>
+    </div>
+  }
+  const today = todayISO()
+  const done = mindDone(S, today)
+  return <div className="sect"><div className="sect-b">
+    {isRestDay(S, today) && <Row icon="moon" iconTint={done ? 'var(--grey)' : 'var(--indigo)'} title={t('Mind training')}
+      subtitle={done ? t('Done for today') : t('Rest day: {0}, a few minutes', t(MIND_NAME[suggestMind(S, today)]))}
+      accessory={done ? 'check' : 'chevron'} onClick={() => nav('/mind')} />}
+    <Row icon="book" iconTint="var(--acc)" title={t('Grimoire')} value={t(LEVEL_NAME[levelOf(S).key])} accessory="chevron" onClick={() => nav('/grimoire')} />
+  </div></div>
 }
 
 // Home = what to do now + a quick glance. Deep charts & history live in Stats.
@@ -106,6 +140,7 @@ export default function Home() {
     </div>
 
     {coachOn && <CoachCard nav={nav} />}
+    <MagicCards nav={nav} />
 
     {!S.routines.length && !S.active && (
       <div className="card">

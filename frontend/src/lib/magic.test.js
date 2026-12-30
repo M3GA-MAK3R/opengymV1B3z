@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import {
-  FLIGHT, magicOf, movementOf, sealOf, sealRecord, chargesOf, readyBasics, trainingDays, levelOf, telekinesisOf
+  FLIGHT, magicOf, movementOf, sealOf, sealRecord, chargesOf, readyBasics, trainingDays, levelOf, telekinesisOf, lastLiftOf
 } from './magic.js'
 import { EXDB } from './exercises.js'
 
@@ -143,4 +143,11 @@ describe('magicOf', () => {
     expect(magicOf({ magic: null })).toEqual(empty)
     expect(magicOf({ magic: { on: true } })).toEqual({ ...empty, on: true })
   })
+})
+
+describe('lastLiftOf', () => {
+  it('is the newest strength exercise that still exists', () => {
+    expect(lastLiftOf({ workouts: [wk('2026-01-05'), wk('2026-01-06', [entry(idOf('run'), [done()]), entry('gone', [done()])])] })).toBe(BENCH)
+  })
+  it('is null for an empty log', () => expect(lastLiftOf({ workouts: [] })).toBe(null))
 })

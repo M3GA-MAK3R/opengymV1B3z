@@ -4,6 +4,7 @@ import { useStore, DEF, hasData } from '../store/useStore.js'
 import { useUI } from '../store/useUI.js'
 import { ACCENTS, todayISO, localTZ } from '../lib/format.js'
 import { effortOf } from '../lib/history.js'
+import { magicOf } from '../lib/magic.js'
 import { webauthnOK, passkeyLogin, passkeyRegister, IS_ANDROID } from '../lib/api.js'
 import { pushSupported, enablePush, disablePush, sendTestPush } from '../lib/push.js'
 import { wakeLockSupported } from '../lib/wakelock.js'
@@ -152,6 +153,12 @@ export default function Settings() {
           accessory="chevron" onClick={() => nav('/coach')} />
       </Section>
     )}
+
+    <Section title={t('Grimoire')} footer={t('Seals and lessons after workouts, and mind training on rest days. It never changes your training targets. Lessons are in English for now.')}>
+      <Row icon="book" iconTint="var(--indigo)" title={t('Magic')} subtitle={t('Turning it off keeps your progress.')}>
+        <Switch checked={magicOf(S).on} onChange={v => update(s => { s.magic = { ...magicOf(s), on: v, dismissed: !v } })} />
+      </Row>
+    </Section>
 
     {(user || MOBILE) && <NotificationsCard S={S} update={update} toast={toast} />}
 

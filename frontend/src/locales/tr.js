@@ -759,7 +759,7 @@ export default {
   'Next: {0}': 'Sıradaki: {0}',
   'Up to four training days a week count, so rest never holds you back.': 'Haftada en fazla dört antrenman günü sayılır, yani dinlenmek seni asla geride bırakmaz.',
   'Powers': 'Güçler',
-  'A basic is ready after {0} charges. Each seal charges the basic of its main movement.': 'Temel bir güç {0} yükten sonra hazır olur. Her mühür, ana hareketinin gücünü doldurur.',
+  'A basic is ready after {0} charges. Each seal charges the movements you gave three sets or more.': 'Temel bir güç {0} yükten sonra hazır olur. Her mühür, en az üç set yaptığın hareketleri doldurur.',
   'Telekinesis': 'Telekinezi',
   'From your best lift that met its target': 'Hedefine ulaşan en iyi hareketinden',
   'Finish a weighted lift to wake it': 'Uyandırmak için ağırlıklı bir hareketi tamamla',
@@ -815,4 +815,6 @@ export default {
   'Rehearse': 'Canlandır',
   'Breathe in': 'Nefes al',
   'Breathe out': 'Nefes ver',
+  'Correct answer': 'Doğru cevap',
+  'Your answer': 'Senin cevabın',
 }

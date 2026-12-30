@@ -17,15 +17,23 @@ const RING = 88
 // The closer the sets came to the limit, the more marks sit under the sigil.
 const effortMarks = rir => (rir == null ? 0 : rir <= 1 ? 3 : rir <= 3 ? 2 : 1)
 
+// Reps per set, or for timed work its length: a bead per 10 s of a hold, per 5 min of cardio.
+function beadsOf({ sets, reps, sec }) {
+  if (!sets) return 0
+  if (reps) return Math.round(reps / sets)
+  const each = sec / sets
+  return Math.round(each / (each < 300 ? 10 : 300))
+}
+
 /**
  * A finished workout drawn as a seal (see sealOf). The ring closes by the share of planned sets
- * that were done, ticks count the sets, beads the average reps, marks the effort.
+ * that were done, ticks count the sets, beads the average reps or time, marks the effort.
  * `broken` draws it inverted and shattered — the Hakai state.
  */
 export default function Seal({ seal, size = 160, animate = false, broken = false }) {
-  const { movement, sets, planned, ring, reps, effort } = seal
+  const { movement, sets, planned, ring, effort } = seal
   const ticks = Math.min(MAX_TICKS, sets)
-  const beads = sets ? Math.min(MAX_TICKS, Math.round(reps / sets)) : 0
+  const beads = Math.min(MAX_TICKS, beadsOf(seal))
   const marks = effortMarks(effort)
   const around = (n, i) => `rotate(${(360 / n) * i})`
   return (

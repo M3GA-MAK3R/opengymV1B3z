@@ -759,7 +759,7 @@ export default {
   'Next: {0}': 'Далее: {0}',
   'Up to four training days a week count, so rest never holds you back.': 'Засчитывается до четырёх тренировочных дней в неделю, поэтому отдых тебя не тормозит.',
   'Powers': 'Силы',
-  'A basic is ready after {0} charges. Each seal charges the basic of its main movement.': 'Базовая сила готова, когда набрано зарядов: {0}. Каждая печать заряжает силу своего главного движения.',
+  'A basic is ready after {0} charges. Each seal charges the movements you gave three sets or more.': 'Базовая сила готова, когда набрано зарядов: {0}. Каждая печать заряжает движения, получившие не меньше трёх подходов.',
   'Telekinesis': 'Телекинез',
   'From your best lift that met its target': 'По лучшему упражнению, достигшему цели',
   'Finish a weighted lift to wake it': 'Заверши упражнение с весом, чтобы пробудить его',
@@ -815,4 +815,6 @@ export default {
   'Rehearse': 'Визуализация',
   'Breathe in': 'Вдох',
   'Breathe out': 'Выдох',
+  'Correct answer': 'Правильный ответ',
+  'Your answer': 'Твой ответ',
 }

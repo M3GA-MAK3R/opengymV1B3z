@@ -759,7 +759,7 @@ export default {
   'Next: {0}': 'अगला: {0}',
   'Up to four training days a week count, so rest never holds you back.': 'हफ़्ते में ज़्यादा से ज़्यादा चार ट्रेनिंग दिन गिने जाते हैं, इसलिए आराम आपको कभी पीछे नहीं रखता।',
   'Powers': 'शक्तियाँ',
-  'A basic is ready after {0} charges. Each seal charges the basic of its main movement.': 'मूल शक्ति {0} चार्ज के बाद तैयार होती है। हर मुहर अपनी मुख्य गति की शक्ति को चार्ज करती है।',
+  'A basic is ready after {0} charges. Each seal charges the movements you gave three sets or more.': 'मूल शक्ति {0} चार्ज के बाद तैयार होती है। हर मुहर उन गतियों को चार्ज करती है जिनके तीन या ज़्यादा सेट हुए।',
   'Telekinesis': 'टेलीकाइनेसिस',
   'From your best lift that met its target': 'लक्ष्य पूरा करने वाली आपकी सबसे अच्छी लिफ़्ट से',
   'Finish a weighted lift to wake it': 'इसे जगाने के लिए वज़न वाली एक्सरसाइज़ पूरी करें',
@@ -815,4 +815,6 @@ export default {
   'Rehearse': 'कल्पना',
   'Breathe in': 'साँस लें',
   'Breathe out': 'साँस छोड़ें',
+  'Correct answer': 'सही जवाब',
+  'Your answer': 'आपका जवाब',
 }

@@ -969,3 +969,6 @@ h4.sec{
 .after-seals{margin-top:22px}
 .basic-pick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
 .basic-pick .chip:disabled{opacity:.4}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.lesson-o button{position:relative}

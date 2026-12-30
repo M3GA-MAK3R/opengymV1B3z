@@ -45,7 +45,9 @@ so past workouts get seals too, and correcting a log corrects its seal.
 | Squat | Lift | Cardio | Breath |
 | Hinge | Burst | | |
 
-A basic is *ready* after 3 charges. A seal gives one charge to its sigil's basic.
+A basic is *ready* after 3 charges. A seal gives one charge to its sigil's basic
+and to every other movement that got 3 or more completed sets, so a squat-first full-body
+program charges all of its movements.
 
 **Lessons.** 16 short lessons, each with one applied question and an explanation. A correct
 answer marks it understood, for good. A wrong one shows why and can be retried the next day.
@@ -72,7 +74,7 @@ plainly that imagery supports practice and does not replace it.
 | Hakai | 36 | 14 | Mach 5 solved, "Deload" understood | can invert a seal: break down to rebuild |
 
 At most **4 training days per calendar week** count, so training more never levels you faster.
-Telekinesis only reads sessions that met their target, so overreaching earns nothing. Old
+Telekinesis only reads sessions that met what the app prescribed, up to the prescribed weight, so overreaching earns nothing. Old
 or imported sessions that never saved a target are taken as logged.
 
 **Mach 5 challenge.** Five problems. Pair two ready basics to solve each; every problem has
@@ -84,7 +86,7 @@ several answers, and a wrong pair explains what goes wrong.
 | Debris | a 1 g insect hits like a rifle bullet | Force+Hold, Force+Steady, Draw+Force |
 | Heat | the air ahead passes 1,000 °C | Force+Breath, Hold+Breath, Draw+Breath |
 | Air | you need a calm pocket to breathe | Breath+Hold, Breath+Steady |
-| Turning | a 5 g turn is about 60 km wide | Draw+Steady, Breath+Draw, Lift+Steady |
+| Turning | a 5 g turn is about 120 km wide | Draw+Steady, Breath+Draw, Lift+Steady |
 
 No problem depends on Hold, because the library has only two carries. Breath can be charged
 entirely by breathing, so nobody is locked out for not doing cardio.

@@ -759,7 +759,7 @@ export default {
   'Next: {0}': 'Prossimo: {0}',
   'Up to four training days a week count, so rest never holds you back.': 'Contano fino a quattro giorni di allenamento a settimana, quindi il riposo non ti frena mai.',
   'Powers': 'Poteri',
-  'A basic is ready after {0} charges. Each seal charges the basic of its main movement.': 'Un potere base è pronto dopo {0} cariche. Ogni sigillo carica quello del suo movimento principale.',
+  'A basic is ready after {0} charges. Each seal charges the movements you gave three sets or more.': 'Un potere base è pronto dopo {0} cariche. Ogni sigillo carica i movimenti con almeno tre serie.',
   'Telekinesis': 'Telecinesi',
   'From your best lift that met its target': 'Dal tuo miglior esercizio che ha raggiunto l’obiettivo',
   'Finish a weighted lift to wake it': 'Completa un esercizio con pesi per risvegliarla',
@@ -815,4 +815,6 @@ export default {
   'Rehearse': 'Visualizza',
   'Breathe in': 'Inspira',
   'Breathe out': 'Espira',
+  'Correct answer': 'Risposta corretta',
+  'Your answer': 'La tua risposta',
 }

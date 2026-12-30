@@ -148,7 +148,7 @@ export const PROBLEMS = [
   },
   {
     id: 'turn', title: 'Making the turn',
-    fact: 'A 5 g turn at this speed is about 60 kilometres wide. You must sense the mountain long before you see it.',
+    fact: 'A 5 g turn at this speed is about 120 kilometres wide. You must sense the mountain long before you see it.',
     pairs: [['draw', 'steady'], ['breath', 'draw'], ['lift', 'steady']],
     wrong: 'You notice the mountain far too late. Feel further ahead, or hold a steadier line.'
   }

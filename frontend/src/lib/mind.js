@@ -2,8 +2,8 @@
 // Reads take the state S; writes mutate a draft inside the store's update().
 
 import { LESSONS, GENERAL, PROBLEMS } from './magic-lessons.js'
-import { magicOf, sealOf, levelOf, readyBasics } from './magic.js'
-import { readSession, sessionsFor, stallCount, DELOAD_AFTER } from './progression.js'
+import { magicOf, sealOf, levelOf, readyBasics, readAsPrescribed, didSomething } from './magic.js'
+import { sessionsFor, stallCount, DELOAD_AFTER } from './progression.js'
 import { effectiveRoutine } from './history.js'
 
 export const MINDS = ['study', 'breathe', 'rehearse']
@@ -23,7 +23,7 @@ const stalled = (S, e) =>
 /** Which situational lessons this session is an example of. */
 function situations(S, w) {
   const seal = sealOf(w)
-  const read = w.entries.map(e => readSession(e))
+  const read = w.entries.map(e => readAsPrescribed(w, e))
   const goals = read.filter(r => r.mode === 'reps' && r.goal > 0).map(r => r.goal)
   return {
     deload: w.entries.some(e => stalled(S, e)),
@@ -40,8 +40,9 @@ function situations(S, w) {
   }
 }
 
-/** The lesson a just-finished workout teaches. `S` already contains `w`. */
+/** The lesson a just-finished workout teaches, if anything was done. `S` already contains `w`. */
 export function lessonAfter(S, w) {
+  if (!didSomething(w)) return null
   const fits = situations(S, w)
   return openLessons(S, w.d).find(l => fits[l.id]) || nextLesson(S, w.d)
 }
@@ -70,7 +71,7 @@ export function answerLesson(s, id, choice, iso) {
 
 /** Nothing planned, nothing logged, nothing running. */
 export const isRestDay = (S, iso) =>
-  !S.active && !effectiveRoutine(S, iso) && !(S.workouts || []).some(w => w.d === iso)
+  !S.active && !effectiveRoutine(S, iso) && !(S.workouts || []).some(w => w.d === iso && didSomething(w))
 
 export const mindDone = (S, iso) => magicOf(S).minds.some(m => m.d === iso)
 

@@ -104,7 +104,7 @@ export default function Grimoire() {
       <div className="dim small" style={{ marginTop: 6 }}>{t('Up to four training days a week count, so rest never holds you back.')}</div>
     </div>
 
-    <Section title={t('Powers')} footer={t('A basic is ready after {0} charges. Each seal charges the basic of its main movement.', READY_AT)}>
+    <Section title={t('Powers')} footer={t('A basic is ready after {0} charges. Each seal charges the movements you gave three sets or more.', READY_AT)}>
       <Row icon="bolt" iconTint="var(--orange)" title={t('Telekinesis')}
         subtitle={power ? t('From your best lift that met its target') : t('Finish a weighted lift to wake it')}
         value={power ? `${fmtNum(power)} ${S.unit}` : '—'} />

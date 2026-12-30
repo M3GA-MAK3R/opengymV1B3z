@@ -37,6 +37,14 @@ describe('lessonAfter', () => {
     expect(after(wk(D, [8, 8, 8], { prs: [BENCH] }))).toBe('overload')
     expect(after(wk(D, [8, 8, 8]))).toBe('balance')
   })
+  it('does not call the prescribed reps a miss when the plan names a higher range', () => {
+    const w = wk(D, [6, 6, 6], { rx: { [BENCH]: { w: 60, r: 6 } } })
+    expect(after(w)).not.toBe('missed-reps')
+    expect(after(wk(D, [6, 6, 5], { rx: { [BENCH]: { w: 60, r: 6 } } }))).toBe('missed-reps')
+  })
+  it('teaches nothing after a workout in which nothing was done', () => {
+    expect(after(wk(D, [], { entries: [] }))).toBe(undefined)
+  })
   it('teaches the deload once a lift has stalled three times', () => {
     expect(after(wk(D, [8, 5]), [wk('2026-01-01', [8, 5]), wk('2026-01-04', [8, 5])])).toBe('deload')
   })
@@ -80,6 +88,7 @@ describe('isRestDay', () => {
     expect(isRestDay({ ...st(), week: { 3: 'r1' } }, D)).toBe(false)
     expect(isRestDay({ ...st(), week: { 3: 'r1' }, dayPlan: { [D]: 'rest' } }, D)).toBe(true)
     expect(isRestDay(st([wk(D, [8])]), D)).toBe(false)
+    expect(isRestDay(st([wk(D, [], { entries: [] })]), D)).toBe(true)
     expect(isRestDay({ ...st(), active: { entries: [] } }, D)).toBe(false)
   })
 })

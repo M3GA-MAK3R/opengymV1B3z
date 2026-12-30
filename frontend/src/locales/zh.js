@@ -759,7 +759,7 @@ export default {
   'Next: {0}': '下一级：{0}',
   'Up to four training days a week count, so rest never holds you back.': '每周最多计入四个训练日，所以休息不会拖慢你。',
   'Powers': '能力',
-  'A basic is ready after {0} charges. Each seal charges the basic of its main movement.': '基础能力充能 {0} 次后就绪。每枚印记为其主要动作对应的能力充能。',
+  'A basic is ready after {0} charges. Each seal charges the movements you gave three sets or more.': '基础能力充能 {0} 次后就绪。每枚印记为做满三组或以上的动作充能。',
   'Telekinesis': '念力',
   'From your best lift that met its target': '来自你达成目标的最佳动作',
   'Finish a weighted lift to wake it': '完成一个负重动作来唤醒它',
@@ -815,4 +815,6 @@ export default {
   'Rehearse': '想象',
   'Breathe in': '吸气',
   'Breathe out': '呼气',
+  'Correct answer': '正确答案',
+  'Your answer': '你的答案',
 }

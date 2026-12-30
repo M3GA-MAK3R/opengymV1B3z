@@ -33,8 +33,10 @@ function Breathe({ onDone }) {
   }, [])
   useEffect(() => { if (over) onDone() }, [over])
   const inhale = sec % CYCLE < IN
+  // the ring needs one small frame before it can grow into the first breath
+  const grown = inhale && now > start
   return <div className="mind-stage">
-    <div className={'breath' + (inhale ? ' in' : '')}><i /><span>{inhale ? t('Breathe in') : t('Breathe out')}</span></div>
+    <div className={'breath' + (grown ? ' in' : '')}><i /><span aria-live="polite">{inhale ? t('Breathe in') : t('Breathe out')}</span></div>
     <div className="muted">{t('Breath {0} of {1}', Math.min(CYCLES, Math.floor(sec / CYCLE) + 1), CYCLES)}</div>
     <p className="muted small">{t('Keep it easy. If you feel dizzy, stop and breathe normally.')}</p>
   </div>

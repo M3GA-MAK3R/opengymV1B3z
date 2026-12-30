@@ -28,13 +28,14 @@ export default function LessonCard({ lesson, iso, review = false, onDone }) {
         const mark = answered && (i === lesson.answer ? 'yes' : i === picked ? 'no' : 'off')
         return <button key={i} className={mark || ''} disabled={answered} onClick={() => pick(i)}>
           <span>{o}</span>
-          {mark === 'yes' && <Icon name="check" />}
-          {mark === 'no' && <Icon name="xmark" />}
+          {mark === 'yes' && <><Icon name="check" /><span className="sr">{t('Correct answer')}</span></>}
+          {mark === 'no' && <><Icon name="xmark" /><span className="sr">{t('Your answer')}</span></>}
         </button>
       })}
     </div>
     <div aria-live="polite">
       {answered && <>
+        {!review && !right && <span className="sr">{t('Correct answer')}: {lesson.options[lesson.answer]}</span>}
         {!review && <div className="lesson-r">{right ? t('Understood') : t('Not quite')}</div>}
         <p>{lesson.why}</p>
         {!right && <p className="dim small">{t('This lesson comes back another day.')}</p>}

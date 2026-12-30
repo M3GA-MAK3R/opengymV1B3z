@@ -759,7 +759,7 @@ export default {
   'Next: {0}': 'Następny poziom: {0}',
   'Up to four training days a week count, so rest never holds you back.': 'Liczą się maksymalnie cztery dni treningowe w tygodniu, więc odpoczynek nigdy cię nie spowalnia.',
   'Powers': 'Moce',
-  'A basic is ready after {0} charges. Each seal charges the basic of its main movement.': 'Podstawowa moc jest gotowa, gdy zbierze tyle ładunków: {0}. Każda pieczęć ładuje moc swojego głównego ruchu.',
+  'A basic is ready after {0} charges. Each seal charges the movements you gave three sets or more.': 'Podstawowa moc jest gotowa, gdy zbierze tyle ładunków: {0}. Każda pieczęć ładuje ruchy, które dostały co najmniej trzy serie.',
   'Telekinesis': 'Telekineza',
   'From your best lift that met its target': 'Z najlepszego ćwiczenia, które osiągnęło cel',
   'Finish a weighted lift to wake it': 'Ukończ ćwiczenie z ciężarem, aby ją obudzić',
@@ -815,4 +815,6 @@ export default {
   'Rehearse': 'Wizualizacja',
   'Breathe in': 'Wdech',
   'Breathe out': 'Wydech',
+  'Correct answer': 'Poprawna odpowiedź',
+  'Your answer': 'Twoja odpowiedź',
 }

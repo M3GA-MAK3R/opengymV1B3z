@@ -69,9 +69,10 @@ describe('sealRecord', () => {
   it('saves what the finished log would otherwise lose', () => {
     const r = sealRecord({ entries: [
       { id: BENCH, sets: [done(), undone()], plan: { kind: 'up', weight: 62.5 } },
-      { id: ROW, sets: [undone(), undone()] }
+      { id: ROW, sets: [undone(), undone()], plan: { kind: 'up', weight: 0, reps: 9 } },
+      { id: 'x', sets: [undone()], plan: { kind: 'first' } }
     ] })
-    expect(r).toEqual({ planned: 4, rx: { [BENCH]: 62.5 } })
+    expect(r).toEqual({ planned: 5, rx: { [BENCH]: { w: 62.5 }, [ROW]: { w: 0, r: 9 } } })
   })
 })
 
@@ -91,6 +92,18 @@ describe('charges', () => {
     const S = { workouts: days(3), magic: { on: true, minds: [{ d: '2026-01-01', kind: 'breathe' }, { d: '2026-01-02', kind: 'rehearse' }, { d: '2026-01-03', kind: 'study' }] } }
     expect(chargesOf(S)).toMatchObject({ force: 3, breath: 1, steady: 1, draw: 0 })
     expect(readyBasics(S)).toEqual(['force'])
+  })
+})
+
+describe('a squat-first full-body program', () => {
+  const sets = n => Array.from({ length: n }, () => done())
+  const [SQUAT, DEAD] = [idOf('barbell full squat'), idOf('barbell deadlift')]
+  it('charges every movement that got real work, so all of it can be used', () => {
+    const c = chargesOf({ workouts: [wk('2026-01-05', [entry(SQUAT, sets(5)), entry(BENCH, sets(5)), entry(ROW, sets(3)), entry(DEAD, sets(1))])] })
+    expect(c).toMatchObject({ lift: 1, force: 1, draw: 1, burst: 0 })
+  })
+  it('still charges the main movement of a very short session', () => {
+    expect(chargesOf({ workouts: [wk('2026-01-05', [entry(DEAD, sets(1))])] }).burst).toBe(1)
   })
 })
 
@@ -124,7 +137,13 @@ describe('telekinesisOf', () => {
     expect(telekinesisOf(S([entry(BENCH, [done(100, 2)])]))).toBe(60)
   })
   it('gives nothing for loading past what the app prescribed', () => {
-    expect(telekinesisOf(S([entry(BENCH, [done(100, 5)])], { rx: { [BENCH]: 62.5 } }))).toBe(62.5)
+    expect(telekinesisOf(S([entry(BENCH, [done(100, 5)])], { rx: { [BENCH]: { w: 62.5 } } }))).toBe(62.5)
+  })
+  it('gives nothing for load added to an exercise prescribed without any', () => {
+    expect(telekinesisOf(S([entry(BENCH, [done(100, 5)])], { rx: { [BENCH]: { w: 0, r: 5 } } }))).toBe(60)
+  })
+  it('judges a session by the reps the app prescribed, not the top of the range', () => {
+    expect(telekinesisOf(S([entry(BENCH, [done(70, 8)], { sets: 1, reps: 10 })], { rx: { [BENCH]: { w: 70, r: 8 } } }))).toBe(70)
   })
   it('takes history without a saved target as logged', () => {
     expect(telekinesisOf(S([entry(BENCH, [done(80, 3)], null)]))).toBe(80)
@@ -148,6 +167,10 @@ describe('magicOf', () => {
 describe('lastLiftOf', () => {
   it('is the newest strength exercise that still exists', () => {
     expect(lastLiftOf({ workouts: [wk('2026-01-05'), wk('2026-01-06', [entry(idOf('run'), [done()]), entry('gone', [done()])])] })).toBe(BENCH)
+  })
+  it('skips a timed hold, which has no reps to picture', () => {
+    const plank = entry(idOf('3/4 sit-up'), [{ sec: 45, w: 0, done: true }], { sets: 1, sec: 45, mode: 'time' })
+    expect(lastLiftOf({ workouts: [wk('2026-01-05'), wk('2026-01-06', [plank])] })).toBe(BENCH)
   })
   it('is null for an empty log', () => expect(lastLiftOf({ workouts: [] })).toBe(null))
 })

@@ -759,7 +759,7 @@ export default {
   'Next: {0}': '다음: {0}',
   'Up to four training days a week count, so rest never holds you back.': '일주일에 운동일은 최대 4일까지 반영되므로 쉬어도 뒤처지지 않습니다.',
   'Powers': '능력',
-  'A basic is ready after {0} charges. Each seal charges the basic of its main movement.': '기본 능력은 {0}회 충전하면 준비됩니다. 각 인장은 주된 동작의 능력을 충전합니다.',
+  'A basic is ready after {0} charges. Each seal charges the movements you gave three sets or more.': '기본 능력은 {0}회 충전하면 준비됩니다. 각 인장은 3세트 이상 한 동작을 충전합니다.',
   'Telekinesis': '염력',
   'From your best lift that met its target': '목표를 달성한 최고 운동 기준',
   'Finish a weighted lift to wake it': '중량 운동을 완료하면 깨어납니다',
@@ -815,4 +815,6 @@ export default {
   'Rehearse': '상상',
   'Breathe in': '들이쉬기',
   'Breathe out': '내쉬기',
+  'Correct answer': '정답',
+  'Your answer': '내 답',
 }

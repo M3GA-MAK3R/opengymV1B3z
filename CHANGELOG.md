@@ -14,8 +14,8 @@ optional layer that makes both worth opening the app for, by teaching why traini
   lift in your mind. One counts per day, and skipping costs nothing.
 - **Four levels**, from Novice to Hakai, that need training and understanding together, and a
   Mach 5 flight to solve by combining what you have trained.
-- **Safe by design**: at most four training days a week count, and going past the prescribed
-  weight earns nothing. The progression engine never reads any of it.
+- **Safe by design**: at most four training days a week count, and going past a weight
+  the app prescribed earns nothing. The progression engine never reads any of it.
 - Off until you turn it on, in Settings or from the card on Home. The interface is translated;
   the lessons are English only for now.
 

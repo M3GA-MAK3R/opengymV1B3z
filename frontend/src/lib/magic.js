@@ -9,6 +9,7 @@
 import { EXIDX } from './exercises.js'
 import { readSession } from './progression.js'
 import { avgRir } from './effort.js'
+import { modeOf } from './history.js'
 import { weekKey } from './format.js'
 
 export const BASIC_OF = {
@@ -16,6 +17,8 @@ export const BASIC_OF = {
 }
 export const BASICS = Object.values(BASIC_OF)
 export const READY_AT = 3
+// Completed sets that make a movement more than an aside in its session.
+const REAL_WORK = 3
 // Training more often than this never levels anyone faster — rest is part of the training.
 export const DAYS_PER_WEEK = 4
 // The problems a Mach 5 flight has to solve (see mind.js).
@@ -60,26 +63,53 @@ const entriesOf = w => (w && w.entries) || []
 
 /**
  * What an active session knows and the finished log drops: how many sets were planned (an
- * exercise skipped entirely is not kept) and the weight the app prescribed per exercise.
+ * exercise skipped entirely is not kept) and what the app prescribed per exercise. A prescribed
+ * weight of 0 is kept: it says the exercise was meant to carry no load.
  */
 export function sealRecord(active) {
   const rx = {}
-  entriesOf(active).forEach(e => { if (e.plan && e.plan.weight > 0) rx[e.id] = e.plan.weight })
+  entriesOf(active).forEach(({ id, plan }) => {
+    const p = {}
+    if (plan?.weight != null) p.w = plan.weight
+    if (plan?.reps != null) p.r = plan.reps
+    if (plan?.sec != null) p.sec = plan.sec
+    if (Object.keys(p).length) rx[id] = p
+  })
   return { planned: entriesOf(active).reduce((n, e) => n + e.sets.length, 0), rx }
 }
 
-export function sealOf(w) {
+/**
+ * readSession against what the app actually asked for that day. A rep range saves its top as the
+ * target, so right after a weight increase the prescription is lower — and meeting it is a hit.
+ */
+export function readAsPrescribed(w, e) {
+  const p = (w.rx && w.rx[e.id]) || {}
+  if (p.r == null && p.sec == null) return readSession(e)
+  return readSession({ ...e, target: { ...e.target, ...(p.r != null && { reps: p.r }), ...(p.sec != null && { sec: p.sec }) } })
+}
+
+// Completed sets per movement, in the order the movements were first logged.
+function movementSets(w) {
   const tally = new Map()
+  entriesOf(w).forEach(e => {
+    const m = movementOf(e.id), n = doneSets(e).length
+    if (m && n) tally.set(m, (tally.get(m) || 0) + n)
+  })
+  return tally
+}
+
+export const didSomething = w => entriesOf(w).some(e => doneSets(e).length > 0)
+
+export function sealOf(w) {
   const all = []
   let planned = 0
   entriesOf(w).forEach(e => {
     const sets = doneSets(e)
     planned += Math.max((e.target && e.target.sets) || 0, (e.sets || []).length)
     all.push(...sets)
-    const m = movementOf(e.id)
-    if (m && sets.length) tally.set(m, (tally.get(m) || 0) + sets.length)
   })
   // Map keeps insertion order, so a strict comparison lets the first-logged movement win ties.
+  const tally = movementSets(w)
   let movement = null
   tally.forEach((n, m) => { if (!movement || n > tally.get(movement)) movement = m })
   planned = w.planned || planned
@@ -93,9 +123,14 @@ export function sealOf(w) {
   }
 }
 
+// One charge for the main movement and for every other that got real work. Charging only the main
+// one would leave a squat-first full-body program with nothing but Lift, however long it ran.
 export function chargesOf(S) {
   const c = Object.fromEntries(BASICS.map(b => [b, 0]))
-  ;(S.workouts || []).forEach(w => { const b = BASIC_OF[sealOf(w).movement]; if (b) c[b]++ })
+  ;(S.workouts || []).forEach(w => {
+    const main = sealOf(w).movement
+    movementSets(w).forEach((n, m) => { if (m === main || n >= REAL_WORK) c[BASIC_OF[m]]++ })
+  })
   magicOf(S).minds.forEach(m => { const b = MIND_BASIC[m.kind]; if (b) c[b]++ })
   return c
 }
@@ -108,7 +143,7 @@ export const readyBasics = S => {
 export function trainingDays(S) {
   const weeks = new Map()
   ;(S.workouts || []).forEach(w => {
-    if (!entriesOf(w).some(e => doneSets(e).length)) return
+    if (!didSomething(w)) return
     const k = weekKey(w.d)
     if (!weeks.has(k)) weeks.set(k, new Set())
     weeks.get(k).add(w.d)
@@ -148,20 +183,20 @@ export function levelOf(S) {
 export function telekinesisOf(S) {
   let best = 0
   ;(S.workouts || []).forEach(w => entriesOf(w).forEach(e => {
-    const s = readSession(e)
+    const s = readAsPrescribed(w, e)
     if (s.goal > 0 && !s.ok) return
-    const cap = (w.rx && w.rx[e.id]) || Infinity
+    const cap = w.rx?.[e.id]?.w ?? Infinity
     best = Math.max(best, Math.min(s.weight, cap))
   }))
   const boost = levelOf(S).key === 'novice' ? 1 : 1 + 0.1 * understoodCount(S)
   return Math.round(best * boost * 10) / 10
 }
 
-/** The most recent lift worth picturing: a strength exercise that still exists, or null. */
+/** The most recent lift worth picturing: one logged in reps that still exists, or null. */
 export function lastLiftOf(S) {
   const ws = S.workouts || []
   for (let i = ws.length - 1; i >= 0; i--) {
-    const e = entriesOf(ws[i]).find(x => EXIDX[x.id] && movementOf(x.id) !== 'cardio')
+    const e = entriesOf(ws[i]).find(x => EXIDX[x.id] && modeOf({ ...x.target, id: x.id }) === 'reps')
     if (e) return e.id
   }
   return null

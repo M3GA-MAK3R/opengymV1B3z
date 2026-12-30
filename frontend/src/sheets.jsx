@@ -18,7 +18,10 @@ import { loadOfWorkouts } from './lib/muscles.js'
 import { parseImport, mergeImport } from './lib/import-csv.js'
 import { buildPlanBundle, parsePlan, mergePlan, printPlan } from './lib/plan-share.js'
 import { estimate1RM, best1RM, is1RMRecord, REP_CAP } from './lib/onerm.js'
-import { sealRecord } from './lib/magic.js'
+import { magicOf, sealOf, sealRecord } from './lib/magic.js'
+import { lessonAfter } from './lib/mind.js'
+import Seal from './components/Seal.jsx'
+import LessonCard from './components/LessonCard.jsx'
 import { nextPrescription, applyPrescription, policyFor, defaultIncrement, POLICIES_FOR, POLICY_NAME, POLICY_DESC } from './lib/progression.js'
 import { MOBILE, shareExport } from './lib/mobile.js'
 
@@ -881,6 +884,23 @@ function SessionRating({ w }) {
   </div>
 }
 
+// The session as a seal, and the one lesson it is an example of. The lesson is fixed when the
+// sheet opens: answering it changes which lesson comes next, not the one on screen.
+function SealSummary({ w }) {
+  const [lesson] = useState(() => lessonAfter(S(), w))
+  const seal = sealOf(w)
+  return <>
+    <h4 className="sec" style={{ textAlign: 'left' }}>{t('Your seal')}</h4>
+    <Seal seal={seal} animate />
+    <div className="muted small">{seal.ring < 1
+      ? t('{0} of {1} sets. The ring stays open, and it still counts.', seal.sets, seal.planned)
+      : t('Every set done. The ring is closed.')}</div>
+    {lesson && <>
+      <h4 className="sec" style={{ textAlign: 'left' }}>{t('Today’s lesson')}</h4>
+      <LessonCard lesson={lesson} iso={w.d} />
+    </>}
+  </>
+}
 function FinishSummary({ w, prs, e1prs = [], close }) {
   const st = useStore(s => s.S)
   const coachOn = !!useStore(s => s.config)?.coach?.enabled && !!st.coach?.consent?.agreedAt
@@ -899,6 +919,7 @@ function FinishSummary({ w, prs, e1prs = [], close }) {
     </div>}
     <h4 className="sec" style={{ textAlign: 'left' }}>{t('What you just trained')}</h4>
     <BodyMap load={loadOfWorkouts([w])} body={st.body} />
+    {magicOf(st).on && <SealSummary w={w} />}
     {coachOn && <SessionRating w={w} />}
     <div style={{ height: 14 }} />
     <Button variant="primary" onClick={() => { close(); nav('/home') }}>{t('Nice!')}</Button>

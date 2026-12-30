@@ -116,3 +116,16 @@ test('declined changes are carried forward so the Coach does not nag', () => {
   assert.equal(p.previouslyDeclined.length, 1);
   assert.equal(p.previouslyDeclined[0].type, 'sets');
 });
+
+test('the Grimoire never reaches the Coach', () => {
+  const S = sampleState({
+    magic: { on: true, dismissed: false, answers: { sleep: { d: '2026-01-01', ok: false } }, minds: [{ d: '2026-01-01', kind: 'breathe' }], solved: {} }
+  });
+  S.workouts.forEach(w => { w.planned = 97531; w.rx = { '0025': 86420 }; });
+  for (const kind of ['review', 'create']) {
+    const json = JSON.stringify(payload.build(S, 'u1', { kind }));
+    for (const forbidden of ['"magic"', '"answers"', 'breathe', '97531', '86420']) {
+      assert.ok(!json.includes(forbidden), `payload leaked ${forbidden}`);
+    }
+  }
+});

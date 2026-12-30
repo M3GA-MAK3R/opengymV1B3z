@@ -2,6 +2,23 @@
 
 ## Unreleased
 
+### The Grimoire
+
+Finishing a workout ended in a trophy, and a rest day in nothing at all. The Grimoire is an
+optional layer that makes both worth opening the app for, by teaching why training works.
+
+- **Every workout draws a seal** from what you logged: the main movement is the sigil, sets and
+  reps are the signs, and skipped sets leave the ring open. Past workouts have seals too.
+- **One lesson per workout**, matched to what happened in it, with a question to apply it.
+- **Mind training for rest days**: study a lesson, breathe slowly for two minutes, or rehearse a
+  lift in your mind. One counts per day, and skipping costs nothing.
+- **Four levels**, from Novice to Hakai, that need training and understanding together, and a
+  Mach 5 flight to solve by combining what you have trained.
+- **Safe by design**: at most four training days a week count, and going past the prescribed
+  weight earns nothing. The progression engine never reads any of it.
+- Off until you turn it on, in Settings or from the card on Home. The interface is translated;
+  the lessons are English only for now.
+
 ### The AI Coach
 
 openGym could always progress a plan. It could never *write* one, and it never looked at the

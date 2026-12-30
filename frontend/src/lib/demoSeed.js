@@ -156,6 +156,16 @@ export function buildDemoState() {
     targetW: TARGET_W,
     // The history is rated, so the demo turns the column on and the stats get a scale to
     // label their aggregates with instead of guessing one (see displayScale).
-    effort: 'rir'
+    effort: 'rir',
+    // Enough understood to be an Adept, so the Grimoire opens on something.
+    magic: {
+      on: true,
+      answers: Object.fromEntries(['overload', 'missed-reps', 'balance', 'sleep', 'warm-up', 'bracing']
+        .map(id => [id, { d: isoOf(start), ok: true }])),
+      minds: ['study', 'breathe', 'rehearse', 'breathe', 'rehearse'].map((kind, i) => {
+        const d = new Date(start); d.setDate(d.getDate() + 1 + i * 7)
+        return { d: isoOf(d), kind }
+      })
+    }
   }
 }

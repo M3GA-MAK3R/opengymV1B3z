@@ -8,6 +8,8 @@ import {
   rirOf, isHardSet, MIN_RATED, HARD_RIR
 } from './effort.js'
 import { effortOf, modeOf } from './history.js'
+import { magicOf, levelOf } from './magic.js'
+import { LESSONS } from './magic-lessons.js'
 
 const S = buildDemoState()
 const eachSet = fn => S.workouts.forEach(w => w.entries.forEach(e => e.sets.forEach(s => fn(s, w, e))))
@@ -105,5 +107,13 @@ describe('demo seed — effort', () => {
     const b = buildDemoState()
     const flat = st => st.workouts.map(w => w.entries.map(e => e.sets.map(s => `${s.w}x${s.r}/${s.rir ?? ''}/${s.rpe ?? ''}`).join(',')).join('|')).join(';')
     expect(flat(b)).toBe(flat(S))
+  })
+})
+
+describe('demo seed — Grimoire', () => {
+  it('shows an Adept with understood lessons and mind training behind them', () => {
+    expect(magicOf(S).on).toBe(true)
+    expect(levelOf(S).key).toBe('adept')
+    expect(LESSONS.filter(l => magicOf(S).answers[l.id]?.ok)).toHaveLength(6)
   })
 })

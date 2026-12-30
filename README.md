@@ -29,12 +29,12 @@ No account on someone else's server, no subscription, no ads. Just `docker compo
 
 > ### 🤖 This is a fork — it adds the AI Coach
 >
-> A fork of [DuarteSantos8/openGym](https://github.com/DuarteSantos8/openGym) that adds one
-> optional feature: an AI that **designs** your training plan and **revises it from what you
+> A fork of [DuarteSantos8/openGym](https://github.com/DuarteSantos8/openGym) that adds an
+> optional AI Coach: an AI that **designs** your training plan and **revises it from what you
 > actually log**, running on your own server under your own provider account.
 >
-> Everything else is upstream openGym. With the Coach switched off, this is byte-for-byte the
-> app it forked from.
+> It also adds the **Grimoire**, an optional layer of seals, lessons and rest-day mind training.
+> Everything else is upstream openGym, and both features are off until you turn them on.
 >
 > **→ [What it does and how to use it](docs/AI_COACH.md)** ·
 > [Claude setup](Claude-setup-instructions.md) ·
@@ -88,6 +88,7 @@ as a home-screen app, passkey sign-in, offline support, sync across your phone a
 - ✨ **Your own exercises** — a name and a body part is enough; they behave like built-in ones everywhere, with an optional description instead of an animation
 - 🟩 **Activity heatmap** — a GitHub-style year view, shaded by time spent training
 - 💪 **Muscle map** — a front-and-back body diagram shaded by how much work each muscle got, over a week, a month or all time. It names the muscles you *haven't* trained in that period, previews what a routine hits while you build it, and shows what you just trained when you finish. Male or female figure, your pick
+- 📖 **Grimoire** (optional) — a reason to look forward to the end of a workout, and to rest days. Every session draws a seal from what you logged and teaches one short lesson that fits it; rest days offer a few minutes of mind training (study, breathe, rehearse). Levels need both training and understanding, at most four training days a week count, and lifting past your target earns nothing. It never touches your training targets. Lessons are in English for now
 - 🔔 **Push notifications** — rest-timer alerts even with the app closed, plus an optional reminder on days you have a workout planned but haven't logged one. Opt in per profile; keys are generated on first run, nothing to configure
 - 🤖 **AI Coach** (optional) — an AI that *designs* your plan and adjusts it from what you actually log. A short intake produces a complete weekly plan you can refine in plain language; on demand or on a schedule it reads your stalls, effort ratings, adherence and body-weight trend and proposes **discrete, explained changes** you accept one by one. Choose the official Claude Agent SDK or the bundled OpenAI Codex CLI with ChatGPT device-code sign-in; it is off until the instance owner enables it, needs each profile's separate consent, and never changes anything without your approval — every change-set is snapshotted and revertible. The progression engine still owns your session-to-session weights. **[Full guide →](docs/AI_COACH.md)**
 - 🔑 **Passkeys, not passwords** — Face ID / Touch ID / fingerprint login; each profile keeps its own data, synced across devices
